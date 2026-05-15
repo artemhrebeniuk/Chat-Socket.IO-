@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <title>Chat</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <div class="chat-container">
+    <div class="chat-header">
+       Онлайн-чат (Socket.IO)
+    </div>
+    
+    <ul id="messages"></ul>
+    
+    <form action="">
+      <input id="m" autocomplete="off" placeholder="Напишіть повідомлення..." required />
+      <button type="submit">Надіслати</button>
+    </form>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://code.jquery.com/jquery-1.11.1.js"></script>
+  
+<script>
+  $(function () {
+    var socket = io();
+    
+    // Функція для прокрутки чату вниз
+    function scrollToBottom() {
+      var messagesBlock = document.getElementById("messages");
+      messagesBlock.scrollTop = messagesBlock.scrollHeight;
+    }
+
+    $('form').submit(function(e){
+      e.preventDefault();
+      var message = $('#m').val();
+      
+      if(message.trim() !== "") {
+        $('#messages').append($('<li>').addClass('my-message').text(message));
+        scrollToBottom();
+
+        // Відправляємо на сервер
+        socket.emit('send message', message);
+        $('#m').val('');
+      }
+      return false;
+    });
+
+    socket.on('receive message', function(msg){
+      // Коли приходить повідомлення від ІНШОГО (ліворуч, біле)
+      $('#messages').append($('<li>').addClass('other-message').text(msg));
+      scrollToBottom();
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+/* Підключаємо сучасний шрифт 'Roboto' */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background-color: #e5ddd5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Головний контейнер чату, що центрує все вікно */
+.chat-container {
+    width: 100%;
+    max-width: 500px;
+    height: 90vh;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Шапка чату з заголовком */
+.chat-header {
+    background: #007bff;
+    color: white;
+    padding: 15px 20px;
+    font-size: 18px;
+    font-weight: 500;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    z-index: 10;
+}
+
+/* Блок з повідомленнями */
+#messages {
+    list-style-type: none;
+    padding: 20px;
+    flex-grow: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background-color: #f0f2f5;
+}
+
+/* Спільні стилі для "бульбашок" повідомлень */
+#messages li {
+    padding: 10px 15px;
+    border-radius: 18px;
+    max-width: 80%;
+    word-wrap: break-word;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    animation: fadeIn 0.3s ease-in-out; /* Плавна поява */
+    line-height: 1.4;
+}
+
+/* --- Чужі повідомлення (ліворуч, білі) --- */
+#messages li.other-message {
+    background: #ffffff;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+}
+
+/* --- Мої повідомлення (праворуч, зелені) --- */
+#messages li.my-message {
+    background: #dcf8c6;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+/* Панель вводу внизу екрана */
+form {
+    background: #f0f0f0;
+    padding: 15px;
+    display: flex;
+    gap: 10px;
+    border-top: 1px solid #ddd;
+}
+
+form input {
+    border: 1px solid #ddd;
+    padding: 12px 20px;
+    flex-grow: 1;
+    border-radius: 25px;
+    outline: none;
+    font-size: 15px;
+    transition: border-color 0.2s;
+}
+
+form input:focus {
+    border-color: #007bff;
+}
+
+form button {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 0 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 15px;
+    transition: background 0.2s;
+}
+
+form button:hover {
+    background: #0056b3;
+}
+
+/* Анімація появи повідомлень (fadeIn) */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
